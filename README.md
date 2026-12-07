@@ -15,7 +15,7 @@
 本机需有 Xcode Command Line Tools（提供 Swift 编译器），无需完整 Xcode。
 
 ```bash
-git clone https://github.com/wxy148616/copypath-macos.git
+git clone https://github.com/wxy-time/copypath-macos.git
 cd copypath-macos
 bash scripts/install.sh
 ```
