@@ -12,6 +12,16 @@
 
 ## 安装
 
+### 安装包
+
+在 [GitHub Releases](https://github.com/wxy-time/copypath-macos/releases/latest) 下载 `CopyPath-0.1.0-arm64.dmg`，将包内应用拖入“应用程序”后启动。适用于 Apple Silicon（M 系列芯片），macOS 13 及以上，无需安装开发工具。
+
+若旧版位于 `~/Applications`，先退出应用，再直接用包内应用替换原位置的 `CopyPath.app`，避免重复安装。
+
+安装包使用临时签名，尚未经过 Apple 公证；首次打开如被系统阻止，请先核对下载来源和 SHA256，并参阅 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+
+### 从源码安装
+
 本机需有 Xcode Command Line Tools（提供 Swift 编译器），无需完整 Xcode。
 
 ```bash
@@ -21,7 +31,7 @@ bash scripts/install.sh
 ```
 
 安装到 `~/Applications/CopyPath.app`，立即启动。日后可直接双击该应用。
-本机使用临时签名，不适合作为已公证应用分发给其他电脑。
+构建采用临时签名，尚未经过 Apple 公证。
 
 应用图标的原始 PNG 位于 `Assets/AppIcon.png`；构建时自动生成包含普通和 Retina 尺寸的 `.icns`。菜单栏采用随系统深浅色切换的单色图标。
 
@@ -48,10 +58,22 @@ bash scripts/test.sh --installed
 
 ## 卸载
 
+安装包用户：在菜单栏取消“开机自启”，退出应用，再将安装的应用移到废纸篓。
+
+源码安装用户：
+
 ```bash
 bash scripts/uninstall.sh
 ```
 
 卸载先取消登录自启，再退出应用、注销服务并删除应用及偏好设置。
+
+## 打包
+
+```bash
+bash scripts/package.sh
+```
+
+输出当前本机架构的 DMG、`SHA256SUMS.txt` 和 `BUILD-INFO.txt` 到 `dist/`。发布包从对应的干净源码提交构建，`BUILD-INFO.txt` 与应用内 `SourceRevision.txt` 记录构建来源。
 
 原生接口参考：[系统服务声明](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/SysServices/Articles/properties.html)、[SMAppService 登录自启](https://developer.apple.com/documentation/servicemanagement/smappservice/register())。
