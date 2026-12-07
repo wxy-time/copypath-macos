@@ -1,5 +1,7 @@
 # 复制路径
 
+<img src="Assets/AppIcon.png" alt="复制路径应用图标" width="160" />
+
 本机使用的极简 macOS 菜单栏工具。Swift + AppKit，无第三方依赖，macOS 13 及以上。
 
 - 后台运行，只有菜单栏图标，无主窗口、无 Dock 图标。
@@ -13,12 +15,15 @@
 本机需有 Xcode Command Line Tools（提供 Swift 编译器），无需完整 Xcode。
 
 ```bash
-cd '/Users/wxy/Documents/临时项目/copy-path'
+git clone https://github.com/wxy148616/copypath-macos.git
+cd copypath-macos
 bash scripts/install.sh
 ```
 
 安装到 `~/Applications/CopyPath.app`，立即启动。日后可直接双击该应用。
 本机使用临时签名，不适合作为已公证应用分发给其他电脑。
+
+应用图标的原始 PNG 位于 `Assets/AppIcon.png`；构建时自动生成包含普通和 Retina 尺寸的 `.icns`。菜单栏采用随系统深浅色切换的单色图标。
 
 如果 macOS 要求允许登录启动，点菜单栏图标 → **登录项设置…**，在系统设置中允许“复制路径”。
 
