@@ -39,6 +39,11 @@ struct ServiceSmoke {
         defer { input.releaseGlobally() }
         input.writeObjects(urls.map { $0 as NSURL })
         guard NSPerformService("复制绝对路径", input) else { throw Failure.serviceUnavailable }
+        // A send-only service can return before it updates the general pasteboard.
+        let deadline = Date().addingTimeInterval(3)
+        while general.string(forType: .string) != expected, Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.02))
+        }
         guard general.string(forType: .string) == expected else { throw Failure.wrongResult }
         let apps = NSRunningApplication.runningApplications(withBundleIdentifier: "local.wxy.CopyPath")
         guard apps.count == 1, apps[0].activationPolicy == .accessory else { throw Failure.backgroundUI }
